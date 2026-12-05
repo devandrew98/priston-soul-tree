@@ -3,6 +3,7 @@ import { fmtCountdown, fmtSince } from '../lib/bosses';
 import { FURY_LEVELS, buildFuryEvents, nextForLevel } from '../lib/fury';
 import { useI18n } from '../lib/i18n';
 import { speak } from '../lib/alert';
+import { AlertVolume } from './AlertVolume';
 
 const IMMINENT = 120; // <= 2 min → pulse
 const ALERT_MINS = [10, 5, 2];
@@ -125,6 +126,7 @@ export function TimerFury() {
               ))}
             </span>
           )}
+          {audioOn && <AlertVolume />}
         </div>
       </div>
 

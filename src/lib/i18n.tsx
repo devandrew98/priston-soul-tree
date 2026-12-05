@@ -427,6 +427,9 @@ const DICT: Record<string, Entry> = {
   },
   'tb.audio.times': { pt: 'Avisar aos:', en: 'Alert at:' },
   'tb.audio.enabled': { pt: 'Alertas de voz ativados.', en: 'Voice alerts enabled.' },
+  'tb.volume': { pt: 'Volume', en: 'Volume' },
+  'tb.volume.test': { pt: 'Testar', en: 'Test' },
+  'tb.volume.sample': { pt: 'Este é o volume do alerta.', en: 'This is the alert volume.' },
   'tb.alert.one': { pt: 'O boss {name} vai nascer em {min} minutos.', en: 'Boss {name} will spawn in {min} minutes.' },
   'tb.alert.many': { pt: 'Os bosses {list} vão nascer em {min} minutos.', en: 'Bosses {list} will spawn in {min} minutes.' },
   // Aviso URGENTE dos 2 minutos: chama o jogador pro mapa.

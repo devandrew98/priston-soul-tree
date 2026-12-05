@@ -480,6 +480,10 @@ hr.sep { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
 .tb-chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-dim); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; cursor: pointer; user-select: none; }
 .tb-chk.on { color: var(--green); border-color: var(--green); }
 .tb-chk input { accent-color: var(--green); cursor: pointer; margin: 0; }
+.tb-volume { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tb-volume-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-dim); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+.tb-volume-lbl input { width: 130px; accent-color: var(--green); cursor: pointer; margin: 0; }
+.tb-volume-lbl b { min-width: 38px; text-align: right; color: var(--green); font-variant-numeric: tabular-nums; }
 .tb-hint { color: var(--gold-bright); background: rgba(240,210,138,0.08); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 0 0 14px; }
 
 /* hero: next spawn */

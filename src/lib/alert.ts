@@ -20,9 +20,26 @@ export function pickVoice(lang: Lang): SpeechSynthesisVoice | undefined {
   return pool.find((v) => !female.test(v.name)) || pool[0];
 }
 
+// How loud the alerts are spoken: 0 to 100, chosen by the player and shared by Timer Boss and Timer Fury.
+const VOLUME_KEY = 'alert-volume';
+
+/** The stored text as a volume; anything missing or unreadable means full volume. */
+export function parseVolume(raw: string | null): number {
+  const n = raw === null || raw.trim() === '' ? NaN : Number(raw);
+  return Number.isFinite(n) ? Math.min(100, Math.max(0, Math.round(n))) : 100;
+}
+
+export function getVolume(): number {
+  try { return parseVolume(localStorage.getItem(VOLUME_KEY)); } catch { return 100; }
+}
+
+export function setVolume(v: number) {
+  try { localStorage.setItem(VOLUME_KEY, String(parseVolume(String(v)))); } catch { /* ignore */ }
+}
+
 // Speak the alert with a male voice — thick/deep and delivered like an angry
-// shout: a touch lower pitch for weight, a little faster and at full volume for
-// the aggressive edge. No horn, no drone — just the voice.
+// shout: a touch lower pitch for weight, a little faster, at the player's volume.
+// No horn, no drone — just the voice.
 export function speak(text: string, lang: Lang) {
   const synth = window.speechSynthesis;
   if (!synth) return;
@@ -31,7 +48,7 @@ export function speak(text: string, lang: Lang) {
   u.lang = lang === 'pt' ? 'pt-BR' : 'en-US';
   u.pitch = 0.5; // thicker / deeper — the "grosso" the request asks for
   u.rate = 1.12; // slightly punchy, like someone talking with anger
-  u.volume = 1; // full force
+  u.volume = getVolume() / 100; // read at every alert, so a change counts right away
   const v = pickVoice(lang);
   if (v) u.voice = v;
 

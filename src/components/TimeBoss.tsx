@@ -10,6 +10,7 @@ import {
 } from '../lib/bosses';
 import { useI18n } from '../lib/i18n';
 import { speak } from '../lib/alert';
+import { AlertVolume } from './AlertVolume';
 
 const IMMINENT = 120; // <= 2 min → pulse
 const ALERT_MINS = [10, 5, 2];
@@ -176,6 +177,7 @@ export function TimeBoss() {
               ))}
             </span>
           )}
+          {audioOn && <AlertVolume />}
         </div>
       </div>
       {favOnly && favorites.size === 0 && <p className="tb-hint">{t('tb.fav.hint')}</p>}
