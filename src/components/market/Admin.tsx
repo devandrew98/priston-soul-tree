@@ -17,19 +17,20 @@ import { SiteStatsAdmin } from './SiteStatsAdmin';
 import { HomeTextsAdmin } from './HomeTextsAdmin';
 import { SeasonAdmin } from './SeasonAdmin';
 import { RaffleAdmin } from './RaffleAdmin';
+import { ToolMenuAdmin } from './ToolMenuAdmin';
 import { MarketplaceToggle } from './MarketplaceToggle';
-import { ChristmasToggle } from './ChristmasToggle';
 import type { ListingKind } from '../../lib/market/types';
 import { Avatar, KindTag, PriceTag, Since, StatusPill } from './parts';
 import { Loading } from '../Loading';
 
-type Section = 'listings' | 'users' | 'tiers' | 'itemcats' | 'reports' | 'streamers' | 'news' | 'guides' | 'download' | 'questmgr' | 'exptable' | 'expbuffs' | 'imgopt' | 'global' | 'logs' | 'sitestats' | 'hometexts' | 'season' | 'raffle';
+type Section = 'listings' | 'users' | 'tiers' | 'itemcats' | 'reports' | 'streamers' | 'news' | 'guides' | 'download' | 'questmgr' | 'exptable' | 'expbuffs' | 'imgopt' | 'global' | 'logs' | 'sitestats' | 'hometexts' | 'season' | 'raffle' | 'toolmenu';
 
 const SECTIONS: { id: Section; icon: string; key: string }[] = [
   { id: 'sitestats', icon: '📊', key: 'mk.admin.sitestats' },
   { id: 'hometexts', icon: '💬', key: 'mk.admin.hometexts' },
   { id: 'season', icon: '🏆', key: 'mk.admin.season' },
   { id: 'raffle', icon: '🎁', key: 'mk.admin.raffle' },
+  { id: 'toolmenu', icon: '🧰', key: 'mk.admin.toolmenu' },
   { id: 'listings', icon: '📦', key: 'mk.admin.listings' },
   { id: 'users', icon: '👤', key: 'mk.admin.users' },
   { id: 'tiers', icon: '🏅', key: 'mk.admin.tiers' },
@@ -51,7 +52,7 @@ const SECTIONS: { id: Section; icon: string; key: string }[] = [
 const GROUPS: { id: string; icon: string; key: string; sections: Section[] }[] = [
   { id: 'overview', icon: '📊', key: 'mk.admin.grp.overview', sections: ['sitestats'] },
   { id: 'market', icon: '🏰', key: 'mk.admin.grp.market', sections: ['listings', 'users', 'reports', 'tiers', 'itemcats', 'global', 'logs'] },
-  { id: 'site', icon: '🌐', key: 'mk.admin.grp.site', sections: ['hometexts', 'season', 'raffle', 'news', 'streamers', 'guides', 'download'] },
+  { id: 'site', icon: '🌐', key: 'mk.admin.grp.site', sections: ['hometexts', 'season', 'raffle', 'toolmenu', 'news', 'streamers', 'guides', 'download'] },
   { id: 'quests', icon: '📜', key: 'mk.admin.grp.quests', sections: ['questmgr', 'exptable', 'expbuffs'] },
   { id: 'tools', icon: '🧰', key: 'mk.admin.grp.tools', sections: ['imgopt'] },
 ];
@@ -256,6 +257,9 @@ export function Admin({ onOpen, onSeller, onBack }: { onOpen: (id: string) => vo
       {/* RAFFLE (/rifa) */}
       {sec === 'raffle' && <RaffleAdmin />}
 
+      {/* TOOLS MENU: hide/show the links */}
+      {sec === 'toolmenu' && <ToolMenuAdmin />}
+
       {/* SITE STATISTICS */}
       {sec === 'sitestats' && <SiteStatsAdmin />}
 
@@ -277,7 +281,6 @@ export function Admin({ onOpen, onSeller, onBack }: { onOpen: (id: string) => vo
       {sec === 'global' && (
         <div className="mk-admin-global">
           <MarketplaceToggle />
-          <ChristmasToggle />
           <p className="mk-muted">{t('mk.admin.globalhint')}</p>
           <textarea value={globalText} onChange={(e) => setGlobalText(e.target.value)} rows={3} placeholder={t('mk.admin.globalph')} />
           <button className="mk-btn primary" disabled={!globalText.trim()} onClick={() => { m.sendGlobal(globalText.trim()); setGlobalText(''); }}>📢 {t('mk.admin.send')}</button>

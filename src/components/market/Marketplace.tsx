@@ -39,7 +39,7 @@ const TABS: { name: View['name']; icon: string; key: string }[] = [
   { name: 'dashboard', icon: '📊', key: 'mk.tab.dashboard' },
 ];
 
-export function Marketplace({ openAdminAt, onAdminOpened }: { openAdminAt?: number; onAdminOpened?: () => void }) {
+export function Marketplace({ openAdminAt, onAdminOpened, onAdminView }: { openAdminAt?: number; onAdminOpened?: () => void; onAdminView?: (open: boolean) => void }) {
   const { t } = useI18n();
   const { isAdmin } = useAuth();
   const { totalUnread, startConversation } = useChats();
@@ -58,6 +58,12 @@ export function Marketplace({ openAdminAt, onAdminOpened }: { openAdminAt?: numb
   useEffect(() => {
     if (openAdminAt) { setView({ name: 'admin' }); onAdminOpened?.(); }
   }, [openAdminAt]);
+
+  // The admin panel lives in this page; tell the app so the browser tab is titled "Painel Admin".
+  useEffect(() => {
+    onAdminView?.(view.name === 'admin');
+    return () => onAdminView?.(false);
+  }, [view.name === 'admin']);
 
   // Load the (DB-backed) reputation tiers + item categories when the marketplace opens.
   useEffect(() => { void loadRepTiers(); void loadCategories(); }, []);

@@ -26,7 +26,6 @@ import { PersonalPage } from './components/personal/PersonalPage';
 import { Tutorial } from './components/tutorial/Tutorial';
 import { LiveBadge } from './components/LiveBadge';
 import { OverlayFab } from './components/OverlayFab';
-import { ChristmasTheme } from './components/ChristmasTheme';
 import { SoulsCatalog } from './components/souls/SoulsCatalog';
 import { SeasonPage } from './components/season/SeasonPage';
 import { BalancePage } from './components/balance/BalancePage';
@@ -47,6 +46,7 @@ import { useAuth } from './components/market/store';
 import { setAnalyticsMuted, trackEvent } from './lib/analytics';
 import { BACKEND_ENABLED } from './lib/market/supabase';
 import { RAFFLE_MENU_EVENT, RAFFLE_MENU_FLAG, fetchSiteFlag } from './lib/market/siteSettings';
+import { TOOL_MENU_EVENT, TOOL_TABS, fetchHiddenTools, visibleTools } from './lib/toolMenu';
 import { useI18n } from './lib/i18n';
 import { initVisits } from './lib/visits';
 import { DEFAULT_ROUTE, pathFor, routeFromPath, type Route, type Section, type TimerTab, type ToolTab } from './lib/routes';
@@ -59,22 +59,6 @@ interface NavItem { id: Section; icon: string; key: string; tabs?: SubTab[] }
 const TIMER_TABS: { id: TimerTab; icon: string; key: string }[] = [
   { id: 'boss', icon: '🕐', key: 'nav.timeboss' },
   { id: 'fury', icon: '🔥', key: 'nav.timerfury' },
-];
-
-const TOOL_TABS: { id: ToolTab; icon: string; key: string; hidden?: boolean }[] = [
-  { id: 'overlay', icon: '🖥️', key: 'nav.overlay' },
-  { id: 'soultree', icon: '🌳', key: 'nav.soultree' },
-  { id: 'soulslist', icon: '👻', key: 'nav.soulslist' },
-  { id: 'skilltree', icon: '🌟', key: 'nav.skilltree' },
-  { id: 'mixing', icon: '⚗', key: 'nav.mixing' },
-  { id: 'sod', icon: '🎯', key: 'nav.sod' },
-  { id: 'wardrobe', icon: '🧥', key: 'nav.wardrobe' },
-  { id: 'builds', icon: '🏆', key: 'nav.builds' },
-  { id: 'screenshare', icon: '🖥', key: 'nav.screenshare' },
-  { id: 'aging', icon: '⚒', key: 'nav.aging' },
-  { id: 'quests', icon: '📜', key: 'nav.quests' },
-  { id: 'affixes', icon: '💎', key: 'nav.affixes' },
-  { id: 'clan', icon: '🏰', key: 'nav.clan' }, // only shown to the admin and to clan leaders/vices
 ];
 
 // Tabs with `tabs` open a dropdown (cascade) instead of navigating directly.
@@ -147,6 +131,8 @@ export default function App() {
   const [openAdminAt, setOpenAdminAt] = useState(0);
   const [marketplaceEnabled, setMarketplaceEnabled] = useState(true);
   const [raffleInMenu, setRaffleInMenu] = useState(true); // admin switch (Site > Rifa): show the "Rifa" link in the menu
+  const [hiddenTools, setHiddenTools] = useState<ReadonlySet<string>>(new Set()); // admin switch (Site > Menu Ferramentas): links taken out of the Ferramentas menu
+  const [adminView, setAdminView] = useState(false); // the admin panel is open (for the browser tab title)
   const [showAuth, setShowAuth] = useState(false);
   const [visits, setVisits] = useState<number | null>(null); // null = counter unavailable -> hidden
   useEffect(() => {
@@ -164,12 +150,16 @@ export default function App() {
     // the admin panel tells the menu right away when the switch is flipped
     const onFlag = (e: Event) => setRaffleInMenu((e as CustomEvent<boolean>).detail !== false);
     window.addEventListener(RAFFLE_MENU_EVENT, onFlag);
-    return () => window.removeEventListener(RAFFLE_MENU_EVENT, onFlag);
+    fetchHiddenTools().then(setHiddenTools).catch(() => {});
+    const onTools = (e: Event) => setHiddenTools(new Set((e as CustomEvent<string[]>).detail));
+    window.addEventListener(TOOL_MENU_EVENT, onTools);
+    return () => { window.removeEventListener(RAFFLE_MENU_EVENT, onFlag); window.removeEventListener(TOOL_MENU_EVENT, onTools); };
   }, []);
 
   const clanAccess = useClanAccess();
   const nav = NAV.filter((n) => (n.id !== 'market' || marketplaceEnabled) && (n.id !== 'raffle' || raffleInMenu))
-    .map((n) => (n.id === 'tools' && n.tabs ? { ...n, tabs: n.tabs.filter((x) => !x.hidden && (x.id !== 'clan' || clanAccess.allowed)) } : n));
+    .map((n) => (n.id === 'tools' && n.tabs ? { ...n, tabs: visibleTools(n.tabs as typeof TOOL_TABS, hiddenTools).filter((x) => x.id !== 'clan' || clanAccess.allowed) } : n))
+    .filter((n) => n.id !== 'tools' || (n.tabs?.length ?? 0) > 0); // every tool hidden: no empty "Ferramentas" menu
 
   // Every page change also changes the address bar (so F5 and Back stay on the page).
   const navigate = (patch: Partial<Route>) => {
@@ -193,13 +183,14 @@ export default function App() {
 
   // Browser tab title follows the page (and the language).
   useEffect(() => {
-    const labelKey = section === 'timers' ? TIMER_TABS.find((x) => x.id === timerTab)?.key
+    const labelKey = section === 'market' && adminView ? 'nav.adminpanel'
+      : section === 'timers' ? TIMER_TABS.find((x) => x.id === timerTab)?.key
       : section === 'tools' ? TOOL_TABS.find((x) => x.id === toolTab)?.key
       : section === 'home' ? undefined
       : section === 'tutorial' ? 'nav.tutorial'
       : NAV.find((x) => x.id === section)?.key;
     document.title = labelKey ? `${t(labelKey)} — PristonZONE` : 'PristonZONE';
-  }, [section, timerTab, toolTab, lang, t]);
+  }, [section, timerTab, toolTab, lang, t, adminView]);
 
   // Navigate to a dropdown item (section + its sub-tab), then close the menu.
   const pickSub = (sectionId: Section, subId: string) => {
@@ -398,7 +389,7 @@ export default function App() {
       ) : section === 'timers' ? (
         timerTab === 'boss' ? <TimeBoss /> : <TimerFury />
       ) : section === 'market' ? (
-        <Marketplace openAdminAt={openAdminAt} onAdminOpened={() => setOpenAdminAt(0)} />
+        <Marketplace openAdminAt={openAdminAt} onAdminOpened={() => setOpenAdminAt(0)} onAdminView={setAdminView} />
       ) : section === 'streamers' ? (
         <Streamers />
       ) : section === 'guides' ? (
@@ -430,7 +421,6 @@ export default function App() {
       {section !== 'streamers' && section !== 'season' && section !== 'balance' && <LiveBadge onSeeAll={() => go('streamers')} />}
       {section !== 'season' && section !== 'balance' && !(section === 'tools' && toolTab === 'overlay') && <OverlayFab onOpen={() => navigate({ section: 'tools', toolTab: 'overlay' })} />}
 
-      <ChristmasTheme />
       <ResetPasswordModal />
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
     </div>
