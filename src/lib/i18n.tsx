@@ -87,6 +87,7 @@ const DICT: Record<string, Entry> = {
   'nav.quests': { pt: 'Quest Tracker', en: 'Quest Tracker' },
   'nav.soulslist': { pt: 'Souls', en: 'Souls' },
   'nav.overlay': { pt: 'Overlay PristonZONE', en: 'PristonZONE Overlay' },
+  'nav.farm': { pt: 'Contador de Farm', en: 'Farm Counter' },
   'nav.affixes': { pt: 'Guia de Afixos', en: 'Affix Guide' },
   'nav.screenshare': { pt: 'Compartilhamento de Tela', en: 'Screen Sharing' },
   // Compartilhamento de Tela (screen sharing, P2P)

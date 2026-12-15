@@ -41,6 +41,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   '/rifa': { title: `Rifa — ${SITE}`, description: 'Concorra a itens do PristonTale EU: escolha seus números, pague no jogo e acompanhe o sorteio.' },
   '/season': { title: `Temporada — ${SITE}`, description: 'Perguntas e respostas sobre a temporada do PristonTale EU.' },
   '/overlay': { title: `Overlay PristonZONE — ${SITE}`, description: 'O overlay de timers para jogar: bosses, Fury e Vengeful na tela do jogo, com aviso por voz. Veja como funciona e baixe.' },
+  '/farm': { title: `Contador de Farm — ${SITE}`, description: 'Marque o tempo do seu farm e veja EXP, gold e drops por hora em cada mapa. Histórico, comparação de mapas e metas.' },
   '/afixos': { title: `Guia de Afixos — ${SITE}`, description: 'Ache o melhor afixo para o seu amuleto, bota, bracelete, luva ou anel: atributos, faixa de nível (Tier) e chance de sair.' },
   '/sharing': { title: `Compartilhamento de Tela — ${SITE}`, description: 'Mostre o seu jogo para os amigos, direto pelo navegador, de graça e sem instalar nada.' },
   '/marketplace': { title: `Marketplace — ${SITE}`, description: 'Compre e venda itens do PristonTale EU com a comunidade.' },

@@ -65,6 +65,7 @@ const PAGE_NAMES: Record<string, { pt: string; en: string }> = {
   '/season': { pt: 'Temporada (FAQ privado)', en: 'Season (private FAQ)' },
   '/overlay': { pt: 'Overlay PristonZONE', en: 'PristonZONE Overlay' },
   '/afixos': { pt: 'Guia de Afixos', en: 'Affix Guide' },
+  '/farm': { pt: 'Contador de Farm', en: 'Farm Counter' },
   '/cla': { pt: 'Formação do Clã', en: 'Clan Formation' },
   '/marketplace': { pt: 'Marketplace', en: 'Marketplace' },
   '/guides': { pt: 'Guias', en: 'Guides' },

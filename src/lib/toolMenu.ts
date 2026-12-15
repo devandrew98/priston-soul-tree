@@ -19,6 +19,7 @@ export const TOOL_TABS: ToolLink[] = [
   { id: 'aging', icon: '⚒', key: 'nav.aging' },
   { id: 'quests', icon: '📜', key: 'nav.quests' },
   { id: 'affixes', icon: '💎', key: 'nav.affixes' },
+  { id: 'farm', icon: '⚔', key: 'nav.farm' },
   { id: 'clan', icon: '🏰', key: 'nav.clan' }, // only shown to the admin and to clan leaders/vices
 ];
 

@@ -21,6 +21,7 @@ import { ScreenRooms } from './components/screenshare/ScreenRooms';
 import { AgingSystem } from './components/aging/AgingSystem';
 import { ClanFormation } from './components/clan/ClanFormation';
 import { QuestTracker } from './components/quest/QuestTracker';
+import { FarmCounter } from './components/farm/FarmCounter';
 import { ClanSharePage } from './components/clan/ClanSharePage';
 import { PersonalPage } from './components/personal/PersonalPage';
 import { Tutorial } from './components/tutorial/Tutorial';
@@ -408,6 +409,7 @@ export default function App() {
           : toolTab === 'aging' ? <AgingSystem />
           : toolTab === 'clan' ? <ClanFormation />
           : toolTab === 'quests' ? <QuestTracker />
+          : toolTab === 'farm' ? <FarmCounter />
           : toolTab === 'affixes' ? <AffixGuide />
           : toolTab === 'overlay' ? <OverlayGuide />
           : toolTab === 'soulslist' ? <SoulsCatalog />
