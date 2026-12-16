@@ -21,6 +21,7 @@ import { ScreenRooms } from './components/screenshare/ScreenRooms';
 import { AgingSystem } from './components/aging/AgingSystem';
 import { ClanFormation } from './components/clan/ClanFormation';
 import { QuestTracker } from './components/quest/QuestTracker';
+import { TimerVengeful } from './components/TimerVengeful';
 import { FarmCounter } from './components/farm/FarmCounter';
 import { ClanSharePage } from './components/clan/ClanSharePage';
 import { PersonalPage } from './components/personal/PersonalPage';
@@ -60,6 +61,7 @@ interface NavItem { id: Section; icon: string; key: string; tabs?: SubTab[] }
 const TIMER_TABS: { id: TimerTab; icon: string; key: string }[] = [
   { id: 'boss', icon: '🕐', key: 'nav.timeboss' },
   { id: 'fury', icon: '🔥', key: 'nav.timerfury' },
+  { id: 'vengeful', icon: '⚔', key: 'nav.timervengeful' },
 ];
 
 // Tabs with `tabs` open a dropdown (cascade) instead of navigating directly.
@@ -388,7 +390,7 @@ export default function App() {
       {section === 'home' ? (
         <Home />
       ) : section === 'timers' ? (
-        timerTab === 'boss' ? <TimeBoss /> : <TimerFury />
+        timerTab === 'boss' ? <TimeBoss /> : timerTab === 'fury' ? <TimerFury /> : <TimerVengeful />
       ) : section === 'market' ? (
         <Marketplace openAdminAt={openAdminAt} onAdminOpened={() => setOpenAdminAt(0)} onAdminView={setAdminView} />
       ) : section === 'streamers' ? (

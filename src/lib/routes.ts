@@ -3,14 +3,14 @@
 // maps path <-> which page to show, so F5, the Back button and shared links all work.
 
 export type Section = 'home' | 'timers' | 'market' | 'streamers' | 'guides' | 'tools' | 'tutorial' | 'season' | 'balance' | 'raffle';
-export type TimerTab = 'boss' | 'fury';
+export type TimerTab = 'boss' | 'fury' | 'vengeful';
 export type ToolTab = 'soultree' | 'mixing' | 'sod' | 'wardrobe' | 'skilltree' | 'screenshare' | 'builds' | 'aging' | 'clan' | 'quests' | 'affixes' | 'farm' | 'overlay' | 'soulslist';
 
 export interface Route { section: Section; timerTab: TimerTab; toolTab: ToolTab }
 
 export const DEFAULT_ROUTE: Route = { section: 'home', timerTab: 'boss', toolTab: 'soultree' };
 
-export const TIMER_PATHS: Record<TimerTab, string> = { boss: '/timers/boss', fury: '/timers/fury' };
+export const TIMER_PATHS: Record<TimerTab, string> = { boss: '/timers/boss', fury: '/timers/fury', vengeful: '/timers/vengeful' };
 
 export const TOOL_PATHS: Record<ToolTab, string> = {
   soultree: '/souls',

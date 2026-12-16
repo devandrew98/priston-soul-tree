@@ -11,6 +11,7 @@ const DICT: Record<string, Entry> = {
   'nav.timers': { pt: 'Timers', en: 'Timers' },
   'nav.tools': { pt: 'Ferramentas', en: 'Tools' },
   'nav.timeboss': { pt: 'Timer Boss', en: 'Timer Boss' },
+  'nav.timervengeful': { pt: 'Timer Vengeful', en: 'Timer Vengeful' },
   'nav.timerfury': { pt: 'Timer Fury', en: 'Timer Fury' },
   'nav.sod': { pt: 'SoD', en: 'SoD' },
   'nav.raffle': { pt: 'Rifa', en: 'Raffle' },
@@ -439,6 +440,14 @@ const DICT: Record<string, Entry> = {
   'tb.alert.and': { pt: 'e', en: 'and' },
 
   // ---- Timer Fury ----
+  'tv.title': { pt: 'TIMER VENGEFUL', en: 'TIMER VENGEFUL' },
+  'tv.subtitle': { pt: 'Quando e onde o Vengeful Saint aparece. Horário do jogo (GMT 0) e no seu fuso.', en: 'When and where the Vengeful Saint appears. Game time (GMT 0) and in your timezone.' },
+  'tv.nextone': { pt: 'Próximo Vengeful', en: 'Next Vengeful' },
+  'tv.justspawned': { pt: 'Apareceu agora', en: 'Just appeared' },
+  'tv.all': { pt: 'Horários do dia', en: 'Daily schedule' },
+  'tv.local': { pt: 'Seu horário', en: 'Your time' },
+  'tv.map': { pt: 'Mapa', en: 'Map' },
+  'tv.note': { pt: 'Os horários se repetem todos os dias. Fonte da lista: BeroCosta, ajustada em +3 min, que é o atraso real do servidor.', en: 'The times repeat every day. List source: BeroCosta, adjusted by +3 min, the real server delay.' },
   'tf.title': { pt: 'TIMER FURY', en: 'TIMER FURY' },
   'tf.subtitle': {
     pt: 'Veja quanto falta para cada Fury aparecer. Os horários seguem o tempo oficial do jogo (GMT 0).',

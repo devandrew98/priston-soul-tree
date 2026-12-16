@@ -25,6 +25,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   '/': { title: `${SITE} — Ferramentas para o PristonTale EU`, description: HOME_DESC },
   '/timers/boss': { title: `Timer Boss — ${SITE}`, description: 'Saiba quando cada boss vai nascer no PristonTale EU.' },
   '/timers/fury': { title: `Timer Fury — ${SITE}`, description: 'Acompanhe o horário dos Furys do PristonTale EU.' },
+  '/timers/vengeful': { title: `Timer Vengeful — ${SITE}`, description: 'Horários e mapas do Vengeful Saint no PristonTale EU.' },
   '/souls': { title: `Árvore de Souls — ${SITE}`, description: 'Monte e otimize a sua build de souls do PristonTale EU.' },
   '/skills': { title: `Construtor de Skills — ${SITE}`, description: 'Distribua Skill Points e Elite Points, monte a barra de skills e compartilhe a sua build.' },
   '/mixing': { title: `Fórmulas de Mixing — ${SITE}`, description: 'Fórmulas de mixing do PristonTale EU sempre à mão.' },

@@ -49,6 +49,7 @@ const TXT = {
 const PAGE_NAMES: Record<string, { pt: string; en: string }> = {
   '/': { pt: 'Home', en: 'Home' },
   '/timers/boss': { pt: 'Timer Boss', en: 'Timer Boss' },
+  '/timers/vengeful': { pt: 'Timer Vengeful', en: 'Timer Vengeful' },
   '/timers/fury': { pt: 'Timer Fury', en: 'Timer Fury' },
   '/souls': { pt: 'Árvore de Souls', en: 'Soul Tree' },
   '/skills': { pt: 'Construtor de Skills', en: 'Skill Builder' },

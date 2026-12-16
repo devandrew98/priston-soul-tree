@@ -3167,3 +3167,13 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
   .fm-drop { grid-template-columns: 1fr 1fr; }
   .fm-charts { grid-template-columns: 1fr; }
 }
+
+/* ---- Vengeful timer ---- */
+.tv-at { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+.tv-table-wrap { overflow-x: auto; max-height: 560px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+.tv-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tv-table th, .tv-table td { padding: 7px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tv-table th { position: sticky; top: 0; background: var(--panel); color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.tv-table td:first-child { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold-bright); }
+.tv-table tr.next td { background: rgba(212,175,106,0.14); }
+.tv-note { color: var(--text-dim); font-size: 12px; margin: 8px 0 0; }
