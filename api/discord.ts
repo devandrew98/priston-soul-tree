@@ -215,7 +215,7 @@ async function readBody(req: VercelRequest): Promise<string> {
 export const config = { api: { bodyParser: false } };
 
 /** The app's public key (Discord shows it to everyone; it can only check signatures). DISCORD_PUBLIC_KEY overrides it. */
-const PUBLIC_KEY = '3a1be5c745df6d944d33e127beb00f253a166b24862380fd16e86368ea47f9b6';
+const PUBLIC_KEY = '64c9bdaccd65a0bf9973bb143711bd6d3a2111863c4a9e07aa0d28da435e3bbd';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.status(405).send('Method not allowed');
