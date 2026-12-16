@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { detectTz, fmtCountdown, fmtSince, localTime, nextOccurrence, tzOffsetLabel } from '../lib/bosses';
 import { VENGEFUL_SLOTS, buildVengefulEvents, formatUtcMin } from '../lib/vengeful';
 import { useI18n } from '../lib/i18n';
+import { TimerOffsetControl, useTimerClock } from './TimerOffset';
 
 const IMMINENT = 120; // <= 2 min → pulse
 const TONE = '#c9a24a';
@@ -9,11 +10,7 @@ const tone = { ['--tone']: TONE } as CSSProperties;
 
 export function TimerVengeful() {
   const { t } = useI18n();
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
+  const { now, offset: adjust, setOffset: setAdjust } = useTimerClock('vengeful');
 
   const tz = useMemo(detectTz, []);
   const offset = tzOffsetLabel(tz);
@@ -30,6 +27,10 @@ export function TimerVengeful() {
         <h1 className="tb-h1">{t('tv.title')}</h1>
         <p className="tb-sub">{t('tv.subtitle')}</p>
       </header>
+
+      <div className="tb-controls">
+        <TimerOffsetControl offset={adjust} setOffset={setAdjust} />
+      </div>
 
       {spawned.length > 0 && (
         <section className="tb-section">

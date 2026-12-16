@@ -9,6 +9,7 @@ import {
   nextForBoss,
 } from '../lib/bosses';
 import { useI18n } from '../lib/i18n';
+import { TimerOffsetControl, useTimerClock } from './TimerOffset';
 import { speak } from '../lib/alert';
 import { AlertVolume } from './AlertVolume';
 
@@ -46,7 +47,7 @@ function BossImg({ id, size }: { id: string; size: 'xl' | 'lg' | 'md' }) {
 
 export function TimeBoss() {
   const { t, lang } = useI18n();
-  const [now, setNow] = useState(() => new Date());
+  const { now, offset, setOffset } = useTimerClock('boss');
 
   const [favOnly, setFavOnly] = useState(() => localStorage.getItem('tb-favonly') === '1');
   const [audioOn, setAudioOn] = useState(() => localStorage.getItem('tb-audio') === '1');
@@ -67,11 +68,6 @@ export function TimeBoss() {
 
   const announced = useRef<Set<string>>(new Set());
   const prevSec = useRef<Map<string, number>>(new Map());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
 
   const filter = favOnly && favorites.size ? favorites : undefined;
   const events = useMemo(() => buildEvents(now, filter), [now, favOnly, favorites]);
@@ -155,6 +151,7 @@ export function TimeBoss() {
 
       {/* controls */}
       <div className="tb-controls">
+        <TimerOffsetControl offset={offset} setOffset={setOffset} />
         <div className="tb-seg">
           <button className={!favOnly ? 'on' : ''} onClick={() => changeFavOnly(false)}>
             {t('tb.fav.all')}

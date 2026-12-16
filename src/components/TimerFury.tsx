@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { fmtCountdown, fmtSince } from '../lib/bosses';
 import { FURY_LEVELS, buildFuryEvents, nextForLevel } from '../lib/fury';
 import { useI18n } from '../lib/i18n';
+import { TimerOffsetControl, useTimerClock } from './TimerOffset';
 import { speak } from '../lib/alert';
 import { AlertVolume } from './AlertVolume';
 
@@ -22,7 +23,7 @@ function FuryImg({ src, tone: color, size }: { src: string; tone: string; size: 
 
 export function TimerFury() {
   const { t, lang } = useI18n();
-  const [now, setNow] = useState(() => new Date());
+  const { now, offset, setOffset } = useTimerClock('fury');
   const [audioOn, setAudioOn] = useState(() => localStorage.getItem('tf-audio') === '1');
   const [alertMins, setAlertMins] = useState<Record<number, boolean>>(() => {
     try {
@@ -34,11 +35,6 @@ export function TimerFury() {
 
   const announced = useRef<Set<string>>(new Set());
   const prevSec = useRef<Map<string, number>>(new Map());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
 
   const events = useMemo(() => buildFuryEvents(now), [now]);
   const spawned = events.filter((e) => e.state === 'spawned');
@@ -112,6 +108,7 @@ export function TimerFury() {
 
       {/* controls */}
       <div className="tb-controls">
+        <TimerOffsetControl offset={offset} setOffset={setOffset} />
         <div className="tb-audio-wrap">
           <button className={`btn sm tb-audio ${audioOn ? 'on' : ''}`} onClick={toggleAudio} title={t('tb.audio.hint')}>
             {t('tb.audio.label')} {audioOn ? '✓' : ''}
