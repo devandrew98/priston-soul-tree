@@ -461,6 +461,7 @@ const DICT: Record<string, Entry> = {
   'tf.levels': { pt: 'Faixas de nível', en: 'Level ranges' },
   'tf.times': { pt: 'Horários (GMT 0)', en: 'Times (GMT 0)' },
   'tf.boss.next': { pt: 'Próximo em {in}', en: 'Next in {in}' },
+  'tv.alert.one': { pt: 'Vengeful em {map}, em {min} minutos.', en: 'Vengeful at {map}, in {min} minutes.' },
   'tf.alert.one': { pt: 'O Fury {name} vai aparecer em {min} minutos.', en: 'Fury {name} will appear in {min} minutes.' },
 
   // ---- Home / Index ----

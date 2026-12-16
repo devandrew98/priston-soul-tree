@@ -117,3 +117,11 @@ export function buildVengefulEvents(now: Date, count = 6): VengefulEvent[] {
   const upcoming = all.filter((e) => e.state === 'upcoming').sort((a, b) => a.sec - b.sec).slice(0, count);
   return [...spawned, ...upcoming];
 }
+
+/** A map name as the voice should read it: "Crystal Nest [H] (118)" -> "Crystal Nest Hard, level 118". */
+export function speechMap(map: string, lang: 'pt' | 'en'): string {
+  return map
+    .replace(/\s*\[H\]/g, ' Hard')
+    .replace(/\s*\((\d+)\)/g, (_m, n) => (lang === 'pt' ? `, nível ${n}` : `, level ${n}`))
+    .trim();
+}

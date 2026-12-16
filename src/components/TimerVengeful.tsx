@@ -1,15 +1,18 @@
-import { useMemo, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { detectTz, fmtCountdown, fmtSince, localTime, nextOccurrence, tzOffsetLabel } from '../lib/bosses';
-import { VENGEFUL_SLOTS, buildVengefulEvents, formatUtcMin } from '../lib/vengeful';
+import { VENGEFUL_SLOTS, buildVengefulEvents, formatUtcMin, speechMap } from '../lib/vengeful';
+import { speak } from '../lib/alert';
+import { AlertVolume } from './AlertVolume';
 import { useI18n } from '../lib/i18n';
 import { TimerOffsetControl, useTimerClock } from './TimerOffset';
 
 const IMMINENT = 120; // <= 2 min → pulse
 const TONE = '#c9a24a';
 const tone = { ['--tone']: TONE } as CSSProperties;
+const ALERT_MINS = [10, 5, 2];
 
 export function TimerVengeful() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { now, offset: adjust, setOffset: setAdjust } = useTimerClock('vengeful');
 
   const tz = useMemo(detectTz, []);
@@ -21,6 +24,68 @@ export function TimerVengeful() {
   const rest = upcoming.slice(1);
   const nextMin = hero?.slot.utcMin;
 
+  const [audioOn, setAudioOn] = useState(() => localStorage.getItem('tv-audio') === '1');
+  const [alertMins, setAlertMins] = useState<Record<number, boolean>>(() => {
+    try {
+      return { 10: true, 5: true, 2: true, ...JSON.parse(localStorage.getItem('tv-alertmins') || '{}') };
+    } catch {
+      return { 10: true, 5: true, 2: true };
+    }
+  });
+  const announced = useRef<Set<string>>(new Set());
+  const prevSec = useRef<Map<string, number>>(new Map());
+
+  // The voice speaks exactly when a countdown crosses each chosen minute mark (downward).
+  useEffect(() => {
+    const seen = new Set<string>();
+    for (const ev of events) {
+      if (ev.state !== 'upcoming') continue;
+      const evKey = String(ev.when.getTime());
+      seen.add(evKey);
+      const prev = prevSec.current.get(evKey);
+      prevSec.current.set(evKey, ev.sec);
+      // Time is tracked even when muted, so turning the audio on never speaks retroactively.
+      if (!audioOn || prev === undefined) continue;
+      for (const m of ALERT_MINS) {
+        if (!alertMins[m]) continue;
+        if (prev > m * 60 && ev.sec <= m * 60) {
+          const key = `${evKey}-${m}`;
+          if (!announced.current.has(key)) {
+            announced.current.add(key);
+            speak(t('tv.alert.one', { map: speechMap(ev.slot.map, lang), min: m }), lang);
+          }
+        }
+      }
+    }
+    for (const k of prevSec.current.keys()) if (!seen.has(k)) prevSec.current.delete(k);
+    if (announced.current.size > 240) {
+      const cutoff = now.getTime() - 3600000;
+      for (const k of announced.current) if (Number(k.split('-')[0]) < cutoff) announced.current.delete(k);
+    }
+  }, [events, audioOn, alertMins, lang, now, t]);
+
+  const toggleAlertMin = (n: number) =>
+    setAlertMins((prev) => {
+      const nx = { ...prev, [n]: !prev[n] };
+      localStorage.setItem('tv-alertmins', JSON.stringify(nx));
+      return nx;
+    });
+  const toggleAudio = () => {
+    const nx = !audioOn;
+    setAudioOn(nx);
+    localStorage.setItem('tv-audio', nx ? '1' : '0');
+    if (nx) {
+      try {
+        window.speechSynthesis?.getVoices();
+      } catch {
+        /* ignore */
+      }
+      speak(t('tb.audio.enabled'), lang);
+    } else {
+      window.speechSynthesis?.cancel();
+    }
+  };
+
   return (
     <div className="tb">
       <header className="tb-head">
@@ -30,6 +95,22 @@ export function TimerVengeful() {
 
       <div className="tb-controls">
         <TimerOffsetControl offset={adjust} setOffset={setAdjust} />
+        <div className="tb-audio-wrap">
+          <button className={`btn sm tb-audio ${audioOn ? 'on' : ''}`} onClick={toggleAudio} title={t('tb.audio.hint')}>
+            {t('tb.audio.label')} {audioOn ? '✓' : ''}
+          </button>
+          {audioOn && (
+            <span className="tb-audio-times">
+              <span className="tb-audio-times-lbl">{t('tb.audio.times')}</span>
+              {ALERT_MINS.map((n) => (
+                <label key={n} className={`tb-chk ${alertMins[n] ? 'on' : ''}`}>
+                  <input type="checkbox" checked={!!alertMins[n]} onChange={() => toggleAlertMin(n)} /> {n} min
+                </label>
+              ))}
+            </span>
+          )}
+          {audioOn && <AlertVolume />}
+        </div>
       </div>
 
       {spawned.length > 0 && (
