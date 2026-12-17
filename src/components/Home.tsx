@@ -4,6 +4,7 @@ import { BACKEND_ENABLED } from '../lib/market/supabase';
 import { OVERLAY_KEY, downloadUrl, fetchAppDownload } from '../lib/market/downloads';
 import { NewsFeed } from './NewsFeed';
 import { HomeEvents } from './HomeEvents';
+import { HomeSuggestions } from './HomeSuggestions';
 import { RichText } from './RichText';
 import { pixPayload } from '../lib/pix';
 import { useHomeTexts } from '../lib/market/homeTexts';
@@ -76,6 +77,11 @@ export function Home() {
             </div>
             <HomeEvents />
           </div>
+          <div className="home-hero-right">
+          {ht.shown('welcome') && <div className="home-welcome">
+            <h1 className="home-welcome-title">{ht.text('welcome', 'title', t('home.welcome.title'))}</h1>
+            <RichText className="home-welcome-body" source={ht.text('welcome', 'body', t('home.welcome.body'))} />
+          </div>}
           {ht.shown('pix') && <aside className="home-pix">
             <img className="home-priestess" src="/classes/priestess.webp" alt="" aria-hidden="true" decoding="async" />
             <div className="home-pix-head">
@@ -98,12 +104,11 @@ export function Home() {
               </div>
             </div>
           </aside>}
+          </div>
         </div>
-        {ht.shown('welcome') && <>
-          <h1 className="home-welcome-title">{ht.text('welcome', 'title', t('home.welcome.title'))}</h1>
-          <RichText className="home-welcome-body" source={ht.text('welcome', 'body', t('home.welcome.body'))} />
-        </>}
       </header>
+
+      <HomeSuggestions />
 
       {href && (
         <div className="home-download-row">

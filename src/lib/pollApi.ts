@@ -13,7 +13,7 @@ const toRows = (data: Row[]): PollRow[] =>
   data.filter((r) => isClassSlug(r.class)).map((r) => ({ cls: r.class as ClassSlug, votes: Number(r.votes) || 0, mine: !!r.mine }));
 
 /** The anonymous code of this browser; created on the first vote when it does not exist yet. */
-function voterId(): string {
+export function voterId(): string {
   try {
     let id = localStorage.getItem(VISITOR_KEY);
     if (!id) {

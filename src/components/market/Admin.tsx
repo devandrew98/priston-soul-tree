@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useI18n } from '../../lib/i18n';
 import { useRepTiers } from '../../lib/market/repTiers';
 import { useAdminModel } from './useAdminModel';
@@ -17,16 +17,19 @@ import { SiteStatsAdmin } from './SiteStatsAdmin';
 import { HomeTextsAdmin } from './HomeTextsAdmin';
 import { SeasonAdmin } from './SeasonAdmin';
 import { RaffleAdmin } from './RaffleAdmin';
+import { SuggestionsAdmin } from './SuggestionsAdmin';
+import { fetchUnreadCount } from '../../lib/suggestionsApi';
 import { ToolMenuAdmin } from './ToolMenuAdmin';
 import { MarketplaceToggle } from './MarketplaceToggle';
 import type { ListingKind } from '../../lib/market/types';
 import { Avatar, KindTag, PriceTag, Since, StatusPill } from './parts';
 import { Loading } from '../Loading';
 
-type Section = 'listings' | 'users' | 'tiers' | 'itemcats' | 'reports' | 'streamers' | 'news' | 'guides' | 'download' | 'questmgr' | 'exptable' | 'expbuffs' | 'imgopt' | 'global' | 'logs' | 'sitestats' | 'hometexts' | 'season' | 'raffle' | 'toolmenu';
+type Section = 'listings' | 'users' | 'tiers' | 'itemcats' | 'reports' | 'streamers' | 'news' | 'guides' | 'download' | 'questmgr' | 'exptable' | 'expbuffs' | 'imgopt' | 'global' | 'logs' | 'sitestats' | 'hometexts' | 'season' | 'raffle' | 'toolmenu' | 'suggestions';
 
 const SECTIONS: { id: Section; icon: string; key: string }[] = [
   { id: 'sitestats', icon: '📊', key: 'mk.admin.sitestats' },
+  { id: 'suggestions', icon: '💡', key: 'mk.admin.suggestions' },
   { id: 'hometexts', icon: '💬', key: 'mk.admin.hometexts' },
   { id: 'season', icon: '🏆', key: 'mk.admin.season' },
   { id: 'raffle', icon: '🎁', key: 'mk.admin.raffle' },
@@ -52,7 +55,7 @@ const SECTIONS: { id: Section; icon: string; key: string }[] = [
 const GROUPS: { id: string; icon: string; key: string; sections: Section[] }[] = [
   { id: 'overview', icon: '📊', key: 'mk.admin.grp.overview', sections: ['sitestats'] },
   { id: 'market', icon: '🏰', key: 'mk.admin.grp.market', sections: ['listings', 'users', 'reports', 'tiers', 'itemcats', 'global', 'logs'] },
-  { id: 'site', icon: '🌐', key: 'mk.admin.grp.site', sections: ['hometexts', 'season', 'raffle', 'toolmenu', 'news', 'streamers', 'guides', 'download'] },
+  { id: 'site', icon: '🌐', key: 'mk.admin.grp.site', sections: ['suggestions', 'hometexts', 'season', 'raffle', 'toolmenu', 'news', 'streamers', 'guides', 'download'] },
   { id: 'quests', icon: '📜', key: 'mk.admin.grp.quests', sections: ['questmgr', 'exptable', 'expbuffs'] },
   { id: 'tools', icon: '🧰', key: 'mk.admin.grp.tools', sections: ['imgopt'] },
 ];
@@ -63,6 +66,9 @@ export function Admin({ onOpen, onSeller, onBack }: { onOpen: (id: string) => vo
   const { userId: myId } = useAuth();
   const tiers = useRepTiers();
   const [sec, setSec] = useState<Section | null>(null); // null = the home with all the functions
+  const [unreadSug, setUnreadSug] = useState(0); // suggestions not read yet (badge on the tile)
+  const refreshUnread = () => { fetchUnreadCount().then(setUnreadSug).catch(() => setUnreadSug(0)); };
+  useEffect(() => { if (sec === null) refreshUnread(); }, [sec]);
   const current = SECTIONS.find((x) => x.id === sec);
   const [q, setQ] = useState('');
   const [uq, setUq] = useState('');
@@ -118,6 +124,7 @@ export function Admin({ onOpen, onSeller, onBack }: { onOpen: (id: string) => vo
                     <span className="mk-admin-tile-ico">{x.icon}</span>
                     <b>{t(x.key)}</b>
                     {x.id === 'reports' && m.reports.length > 0 && <span className="mk-chat-badge sm">{m.reports.length}</span>}
+                    {x.id === 'suggestions' && unreadSug > 0 && <span className="mk-chat-badge sm">{unreadSug}</span>}
                   </button>
                 ))}
               </div>
@@ -247,6 +254,9 @@ export function Admin({ onOpen, onSeller, onBack }: { onOpen: (id: string) => vo
 
       {/* NEWS / EVENTS */}
       {sec === 'news' && <NewsAdmin />}
+
+      {/* SUGGESTION BOX (Home) */}
+      {sec === 'suggestions' && <SuggestionsAdmin onChanged={refreshUnread} />}
 
       {/* HOME MESSAGES */}
       {sec === 'hometexts' && <HomeTextsAdmin />}
