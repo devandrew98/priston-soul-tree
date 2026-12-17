@@ -3261,3 +3261,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 @keyframes sgb-glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18) drop-shadow(0 0 10px rgba(240,210,138,.65)); } }
 @media (prefers-reduced-motion: reduce) { .sgb-ico, .sgb .mk-btn { animation: none; } }
 @media (max-width: 600px) { .sgb { padding: 16px 14px 16px; } .sgb-text b { font-size: 17px; } }
+
+/* Faixa de sugestões dentro do cabeçalho, logo abaixo do Pix: espaço igual acima e abaixo */
+.home-hero > .sgb { margin: 52px auto 0; }

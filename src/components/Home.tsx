@@ -106,9 +106,8 @@ export function Home() {
           </aside>}
           </div>
         </div>
+        <HomeSuggestions />
       </header>
-
-      <HomeSuggestions />
 
       {href && (
         <div className="home-download-row">
