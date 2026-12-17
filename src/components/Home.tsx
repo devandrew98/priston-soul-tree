@@ -3,6 +3,7 @@ import { useI18n } from '../lib/i18n';
 import { BACKEND_ENABLED } from '../lib/market/supabase';
 import { OVERLAY_KEY, downloadUrl, fetchAppDownload } from '../lib/market/downloads';
 import { NewsFeed } from './NewsFeed';
+import { HomeEvents } from './HomeEvents';
 import { RichText } from './RichText';
 import { pixPayload } from '../lib/pix';
 import { useHomeTexts } from '../lib/market/homeTexts';
@@ -69,8 +70,12 @@ export function Home() {
     <div className="home">
       <header className="home-hero">
         <div className="home-hero-top">
-          <div className="home-logo-frame">
-            <img src="/pristonzone-logo.png" alt="PristonZONE" className="home-logo" />          </div>
+          <div className="home-hero-left">
+            <div className="home-logo-frame">
+              <img src="/pristonzone-logo.png" alt="PristonZONE" className="home-logo" />
+            </div>
+            <HomeEvents />
+          </div>
           {ht.shown('pix') && <aside className="home-pix">
             <img className="home-priestess" src="/classes/priestess.webp" alt="" aria-hidden="true" decoding="async" />
             <div className="home-pix-head">
